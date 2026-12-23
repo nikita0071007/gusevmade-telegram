@@ -70,7 +70,7 @@ dialog::backdrop{background:#020914da}
 #player{width:100%;aspect-ratio:16/9;border:none}
 [hidden]{display:none!important}
 details{margin-top:16px;cursor:pointer}
-</style></head>
+</style><link rel="stylesheet" href="intro.css"></head>
 <body>
 <main>
 <header class="hero">
@@ -241,6 +241,6 @@ b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("
  if(i===3||i===4)link.onclick=()=>{get('kind').selectedIndex=i===3?0:4;estimate()};
  enrich(i,d);if([1,2,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(tg?.isVersionAtLeast?.('6.1'))tg.HapticFeedback?.selectionChanged()};document.getElementById('tiles').append(b)});</script>
-<script src="extras.js"></script></body>
+<script src="extras.js"></script><script src="intro.js"></script></body>
 </html>
 

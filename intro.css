@@ -1,0 +1,19 @@
+#altaiIntro{position:fixed;inset:0;width:100%;height:100%;z-index:1000;border:0;padding:0;background:#051122;overflow:hidden;touch-action:none;animation:openMenu 4.55s both;color:#ffdf9a}
+#altaiIntro:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#020b1880 65%,#020916d9),url(altai.webp) center 51%/cover;animation:valley 4.6s ease-out both}
+#altaiIntro .mint{position:absolute;left:50%;top:32%;font-size:min(.52vw,.285vh);width:100em;height:100em;transform:translate(-50%,-50%);perspective:400em}
+.mint:before{content:"";position:absolute;inset:-36%;background:radial-gradient(#ffca7699,transparent 65%)}
+.disc{display:block;position:absolute;inset:0;transform-style:preserve-3d;animation:mintTurn 4.45s both}
+.disc i{position:absolute;inset:0;border-radius:50%;background:#c78d32 url(eagle-gold.webp) center/cover;transform:translateZ(4em);backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 0 .65em #ffdb7a}
+.disc i+i{transform:rotateY(180deg) translateZ(4em)}
+.disc i:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 29%,#fff5b877 48%,transparent 64%);animation:glint 1.94s ease-in-out infinite}
+.disc b{position:absolute;left:47.9%;top:46%;width:4.2%;height:8%;background:linear-gradient(90deg,#885014,#ffe090 30%,#ac6716 48%,#ffe8a6 79%,#743904)}
+.signature,.skip{position:absolute;left:0;right:0;text-align:center}
+.signature{top:64%;font:bold min(8vw,5.6vh) Georgia,serif;letter-spacing:.09em;text-shadow:0 2px 6px #000;animation:inscribe 1s .45s backwards}
+.signature small{display:block;margin-top:1.6vh;color:#fff4db;font:normal min(5.2vw,3.3vh)/1.28 Georgia,serif;letter-spacing:.015em;animation:inscribe 1s 1s backwards}
+.skip{bottom:max(4vh,env(safe-area-inset-bottom));font:14px system-ui;color:#e3d6c0}
+@keyframes mintTurn{0%{transform:rotateX(-10deg) rotateY(-26deg) scale(.8)}14%{transform:rotateX(0deg) rotateY(0deg)}77%{transform:rotateX(6deg) rotateY(361deg)}100%{transform:rotateX(0deg) rotateY(360deg)}}
+@keyframes glint{from{transform:translateX(-104%)}to{transform:translateX(104%)}}
+@keyframes valley{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes inscribe{from{opacity:0;transform:translateY(12px)}}
+@keyframes openMenu{0%,90%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#altaiIntro{display:none}}
