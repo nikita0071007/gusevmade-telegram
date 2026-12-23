@@ -34,7 +34,7 @@ motion.onclick=async()=>{
 };
 const cards=[...get('gallery').querySelectorAll('article')];
 let slides=cards,pos=0;
-const groups={1:[0,1,2,3,4,5,6,7],3:[0,1,2],4:[4],5:[5],6:[3],7:[6],8:[7,4]};
+const groups={1:[0,1,2,3,4,5,6,7,8],3:[0,1,2],4:[4],5:[5,6],6:[3],7:[7],8:[8,4]};
 function show(n){
  pos=(n+slides.length)%slides.length;
  for(const card of cards)card.hidden=card!==slides[pos];
@@ -73,7 +73,7 @@ group(1);
 function enrich(i,d){
  if(groups[i]){
   group(i);
-  if(i!==1){
+  if(i!==1&&i!==5){
    const a=document.createElement('a');a.href='#portfolio';a.textContent='Посмотреть проекты ↓';d.append(a);
   }
  }

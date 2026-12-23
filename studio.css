@@ -80,3 +80,46 @@ dialog button.cta{background:linear-gradient(120deg,#bd8d49,#ffe4a3,#ba8841)}
 #sample .cta{margin:0}
 #plans .pair button>.sampleCrop{margin:0 auto;width:100%;max-width:80px;aspect-ratio:275/532;position:relative;overflow:hidden;border-radius:9px}
 .sampleCrop img{position:absolute;width:196.36%;top:-14.8%;left:-87.5%}
+.tabs{gap:6px}
+.tabs button{padding:9px 5px;flex:auto;font-size:14px}
+.tabs button[aria-pressed=true]{background:#efd096;color:#111927}
+.scope,.webRate{border:1px solid #aa874959;border-radius:13px;background:#0a1a2c;overflow:hidden;margin:10px 0}
+.scope summary,.webRate summary{padding:13px;list-style:none;color:#f2d89c;font-size:14px;cursor:pointer}
+.scope summary::-webkit-details-marker,.webRate summary::-webkit-details-marker{display:none}
+.scope summary::after,.webRate summary::after{content:'+';float:right;font-size:19px;line-height:1}
+details[open]>summary:after{content:'−'}
+.webRate summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;background:linear-gradient(120deg,#1d344c,#0d1e30)}
+.webRate summary strong{font:20px Georgia;color:#fff4d9}
+.webRate summary b{font-size:15px;white-space:nowrap;grid-row:2;grid-column:1}
+.webRate summary small{grid-column:1/-1;color:#c5d4e5;line-height:1.55;font-size:13px}
+.webRate summary:after{grid-column:2;grid-row:1}
+.webRate{scroll-margin:88px}
+.webRate[open]{border-color:#cfaa65}
+.checklist{padding:1px 14px 6px}
+.checklist h4{margin:16px 0 9px;color:#ffefcf;font-size:15px}
+.checklist ul{padding:0;list-style:none;margin:0}
+.checklist li{display:flex;align-items:baseline;gap:9px;margin:6px 0;font-size:14px;line-height:1.4;color:#ebeff5}
+.checklist li b{flex:0 0 16px;text-align:center;font:700 17px system-ui}
+.inc b{color:#8edcb1}.exc b{color:#ffa798}
+.checklist p{font-size:13px;color:#b8cce2}
+.webRate .cta{margin:4px 12px 14px;width:calc(100% - 24px)}
+.appDeck{display:grid;grid-template-columns:1fr 1fr;gap:10px;clear:both}
+.appDeck button,.seePrice,.frames button{border:1px solid #957642;background:#0b192c;border-radius:13px;overflow:hidden;padding:0}
+.appDeck img{width:100%;height:clamp(112px,32vw,200px);object-fit:contain;display:block;background:#06101e}
+.appDeck button{display:flex;flex-direction:column;text-align:left}
+.appDeck button>*:not(img){margin:6px 9px 0}
+.appDeck b{font:18px Georgia}
+.appDeck small{color:#cad9e9;font-size:12px}
+.appDeck button span{font-size:13px;padding:5px 0 12px}
+#gallery :is(#gooseApp,#bmsApp)>img{width:100%;max-height:335px;cursor:zoom-in;background:#071321}
+.picLabel{display:block;text-align:center;font-size:13px;color:#c3d6e5;margin-top:8px}
+.frames{display:flex;gap:8px}
+.frames button{flex:1}
+#gallery .frames img{width:100%;height:64px;object-fit:contain}
+.frames button[aria-pressed=true]{border:2px solid #ffce75}
+.warning{color:#d2ddeb;font-size:14px}
+.seePrice{padding:13px;width:100%;margin-top:16px}
+#gallery article p{line-height:1.5;color:#d9e3ed}
+#pricing .cap{padding-block:11px}
+#plans .pair + .scope{margin-top:-4px;margin-bottom:18px}
+#plans .pair:last-of-type button:first-child{border-color:#dbba75}

@@ -72,7 +72,7 @@ for(const id of ['season','quality','sounds','vibrate','lang']){
  field.onchange=()=>{persist(id,field[prop]);language();quality()};
 }
 snow.addEventListener('input',()=>persist('snow',snow.checked));
-document.addEventListener('DOMContentLoaded',language);
+document.addEventListener('gmready',language);
 reduce.addEventListener('change',quality);
 quality();language();setInterval(()=>{if(!document.hidden)clock()},1000);
 function spark(host,x,y,n,r){
@@ -100,10 +100,13 @@ menu.addEventListener('click',e=>{
   o.connect(gain).connect(audio.destination);o.start();o.stop(now+.23);
  }
 });
-function tab(mini){
- get('priceList').hidden=mini;get('plans').hidden=!mini;
- get('miniTab').setAttribute('aria-pressed',String(mini));get('otherTab').setAttribute('aria-pressed',String(!mini));
+function tab(mode){
+ for(const [id,panel,flag] of [['miniTab','plans',true],['webTab','webPlans','web'],['otherTab','priceList',false]]){
+  get(panel).hidden=mode!==flag;get(id).setAttribute('aria-pressed',String(mode===flag));
+ }
+ pricing.scrollTop=0;
 }
+get('webTab').onclick=()=>tab('web');
 function openPrices(mini){tab(mini);pricing.showModal()}
 get('miniTab').onclick=()=>tab(true);get('otherTab').onclick=()=>tab(false);
 const plans=Object.keys(rates).filter(x=>x.startsWith('Mini App'));
@@ -176,7 +179,7 @@ get('guide').onclick=()=>{
  ]);
 };
 function pick(i){step(plans[i]+' · от '+money(rates[plans[i]]),[['Перейти к расчёту',()=>{wizard.close();selectRate(plans[i])}],['Сравнить тарифы',()=>{wizard.close();openPrices(true)}]])}
-const savedCards=new Set(readLocal('favorites',[]));
+const savedCards=new Set(readLocal('favoritesV2',readLocal('favorites',[]).map(id=>id>5?id+1:id)));
 const honey=cards[0].querySelector('img'),original=honey.getAttribute('src');
 let view=0;
 window.cardChanged=card=>{
@@ -198,7 +201,7 @@ function favorites(){
 get('saveCard').onclick=()=>{
  const id=cards.indexOf(slides[pos]);
  if(savedCards.has(id))savedCards.delete(id);else savedCards.add(id);
- persist('favorites',[...savedCards]);
+ persist('favoritesV2',[...savedCards]);
  if(get('portfolio').textContent==='Избранное')favorites();else cardChanged(slides[pos]);
 };
 get('saved').onclick=favorites;cardChanged(cards[0]);
@@ -243,7 +246,7 @@ function offer(){
  get('total').textContent.split('\n').forEach((l,i)=>ctx.fillText(l,94,828+i*60));
  ctx.font='30px sans-serif';y=1080;
  const index=plans.indexOf(get('kind').value);
- const details=index<0?'':benefits[index];
+ const details=index<0?(window.siteSummary?.(get('kind').value)||''):benefits[index];
  for(const p of [details,'Итоговая стоимость и сроки согласуются до начала работ.','Предоплата составляет 50% от согласованной суммы.']){
   let row='';
   for(const word of p.split(' ')){

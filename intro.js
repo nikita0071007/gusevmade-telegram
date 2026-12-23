@@ -50,6 +50,7 @@
  Promise.all([...ready,dom]).then(()=>{
   replay.hidden=false;
   // Telegram carries launch parameters in the fragment. Only skip real in-page links.
+  if(['goose','bms','sites','mini','apps'].includes(new URLSearchParams(location.search).get('section')))return;
   if(location.hash.length>1&&document.getElementById(location.hash.slice(1)))return;
   document.addEventListener('visibilitychange',launch);
   launch();

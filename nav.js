@@ -36,7 +36,7 @@ window.addEventListener('resize',updateNav);
 document.addEventListener('focusin',updateNav);
 document.addEventListener('focusout',()=>requestAnimationFrame(updateNav));
 for(const el of document.querySelectorAll('dialog'))new MutationObserver(updateNav).observe(el,{attributes:true,attributeFilter:['open']});
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('gmready',()=>{
  if(tg?.initData&&tg.isVersionAtLeast?.('6.1')&&tg.BackButton){
   backButton=tg.BackButton;
   backButton.onClick(back);
