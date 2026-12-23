@@ -24,26 +24,34 @@
  const ready=['altai.webp','eagle-gold.webp'].map(src=>{
   const img=new Image();img.src=src;return img.decode();
  });
- const start=performance.now();
+ const replay=document.getElementById('replay');
  function show(){
-  if(reduce.matches||!document.body)return;
+  if(stage.isConnected)return;
   document.body.append(stage);
   document.querySelector('main').inert=true;
   document.addEventListener('keydown',key);
   stage.focus({preventScroll:true});
   timer=setTimeout(close,4600);
  }
- Promise.all(ready).then(()=>{
-  const replay=document.createElement('button');
-  replay.type='button';replay.textContent='Повторить заставку';replay.className='cta';
-  document.querySelector('footer').before(replay);
-  replay.onclick=show;
-  function sync(){replay.hidden=reduce.matches;if(reduce.matches)close()}
-  reduce.addEventListener('change',sync);sync();
-  let first=true;
-  try{first=!sessionStorage.getItem('altaiSeen')}catch{}
-  if(first&&performance.now()-start<1300&&!scrollY&&!location.hash&&!document.hidden&&document.activeElement===document.body&&!reduce.matches){
-   show();try{sessionStorage.setItem('altaiSeen','1')}catch{}
-  }
+ replay.onclick=show;
+ reduce.addEventListener('change',()=>{if(reduce.matches)close()});
+ let interacted=false;
+ const cancelAuto=()=>interacted=true;
+ for(const type of ['pointerdown','keydown','wheel'])document.addEventListener(type,cancelAuto,{once:true,passive:true});
+ function launch(){
+  if(document.hidden)return;
+  document.removeEventListener('visibilitychange',launch);
+  if(!interacted&&!reduce.matches)show();
+ }
+ const dom=new Promise(resolve=>{
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolve,{once:true});
+  else resolve();
+ });
+ Promise.all([...ready,dom]).then(()=>{
+  replay.hidden=false;
+  // Telegram carries launch parameters in the fragment. Only skip real in-page links.
+  if(location.hash.length>1&&document.getElementById(location.hash.slice(1)))return;
+  document.addEventListener('visibilitychange',launch);
+  launch();
  }).catch(()=>{});
 })();

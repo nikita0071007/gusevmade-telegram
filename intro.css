@@ -16,4 +16,4 @@
 @keyframes valley{from{transform:scale(1.09)}to{transform:scale(1)}}
 @keyframes inscribe{from{opacity:0;transform:translateY(12px)}}
 @keyframes openMenu{0%,90%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){#altaiIntro{display:none}}
+@media(prefers-reduced-motion:reduce){#altaiIntro,#altaiIntro *,#altaiIntro:before,#altaiIntro i:after{animation:none!important}}
