@@ -255,7 +255,7 @@ function offer(){
   }
   ctx.fillText(row,84,y);y+=65;
  }
- ctx.fillText('gusevmade.ru     /     t.me/daspasibog',84,1620);
+ ctx.fillText('gusevmade.ru     /     t.me/GusevmadeWork',84,1620);
  const jpg=atob(c.toDataURL('image/jpeg',.94).split(',')[1]);
  let pdf='%PDF-1.4\n';const offsets=[];
  function obj(body){offsets.push(pdf.length);pdf+=offsets.length+' 0 obj\n'+body+'\nendobj\n'}

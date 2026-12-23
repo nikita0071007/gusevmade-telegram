@@ -83,7 +83,7 @@ function enrich(i,d){
   q.innerHTML='<summary>Мини-тест · Можно ли сообщить код входа сотруднику поддержки?</summary><p>Нет. Код открывает доступ к аккаунту. Вводите его только при собственном входе в официальное приложение.</p>';
   d.append(q);
  }
- if(i===10)d.querySelector('a').href='https://t.me/daspasibog?text='+encodeURIComponent('Здравствуйте! Когда можно будет прочитать вашу книгу?');
+ if(i===10)d.querySelector('a').href='https://t.me/GusevmadeWork?text='+encodeURIComponent('Здравствуйте! Когда можно будет прочитать вашу книгу?');
  if(i===11){
   const a=document.createElement('a');a.href='#calc';a.textContent='Подготовить заявку ↓';d.append(a);
  }

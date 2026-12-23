@@ -115,7 +115,7 @@ body:has(#pricing[open]){overflow:hidden}
 <p>Выберите интересующее направление.</p>
 </section>
 <button id="miniService"><span>Разработка Telegram Mini Apps</span><strong>от 14 900 ₽</strong><small>5 тарифов с примерами　→</small></button>
-<a class="cta" href="https://t.me/daspasibog">Обсудить проект</a>
+<a class="cta" href="https://t.me/GusevmadeWork">Обсудить проект</a>
 <a class="cta" href="https://gusevmade.ru">Официальный сайт</a>
 <section id="extras">
 <h2 id="portfolio">Портфолио</h2>
@@ -217,7 +217,7 @@ body:has(#pricing[open]){overflow:hidden}
 <div class="tools"><button type="button" id="pdf">Смета PDF</button><button id="storeQuote" type="button">Сохранить</button></div><p id="notice" role="status"></p><p id="quoteResult" aria-live="polite">
 </p>
 <button type="button" class="cta" id="lead" hidden>Отправить смету и контакт Telegram в GUSEVMADE</button>
-<p id="status" role="status"></p><a id="send" hidden href="https://t.me/daspasibog">Открыть черновик в Telegram</a>
+<p id="status" role="status"></p><a id="send" hidden href="https://t.me/GusevmadeWork">Открыть черновик в Telegram</a>
 </form>
 <button class="homeLink">↑ К меню</button><h2 id="music">Моя музыка</h2>
 <article><h3>Shami&amp;Odi · Жди меня домой</h3>
@@ -291,7 +291,7 @@ get('quote').oninput=()=>{prepared='';estimate()};estimate();
 get('quote').onsubmit=e=>{
  e.preventDefault();const msg=estimate();
  get('quoteResult').textContent=msg;
- get('send').href='https://t.me/daspasibog?text='+encodeURIComponent(msg);
+ get('send').href='https://t.me/GusevmadeWork?text='+encodeURIComponent(msg);
  get('send').hidden=false;get('send').focus();prepareLead(msg);
 };
 get('snowToggle').onchange=e=>{document.querySelectorAll('.flake').forEach(x=>x.remove());if(e.target.checked)for(let i=0;i<(light?8:document.documentElement.dataset.quality==="max"?48:24);i++){const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.className='flake';s.style.width=s.style.height=(2+i%3)+'px';s.style.left=(i*37%95)+'%';s.style.animationDuration=(15-4*(i%3)+i%2)+'s';s.style.animationDelay=-(i%8)+'s';s.style.opacity=.22+.17*(i%3);document.body.append(s)}};</script>
@@ -323,13 +323,13 @@ s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
 const path=document.createElementNS(s.namespaceURI,'path');path.setAttribute('d',icons[i]);s.append(path);
 b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("tiles").children)t.setAttribute("aria-pressed",String(t===b));const d=document.getElementById('detail'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=item[1];p.textContent=item[2];d.replaceChildren(s.cloneNode(true),h,p);
  const [caption,url]=[
- ['Посмотреть работы','#portfolio'],['Перейти к портфолио','#portfolio'],['Рассчитать стоимость','#calc'],['Сравнить тарифы на сайты','#calc'],['Рассчитать бота','#calc'],['Обсудить приложение','https://t.me/daspasibog'],['Бабушкина дача в RuStore ↗',get('game').querySelector('a').href],['Обсудить проверку','https://t.me/daspasibog'],['Открыть бота «Ариадна»','https://t.me/ariadna_pomoshnica_bot'],['Слушать','#music'],['Узнать о книге','https://t.me/daspasibog'],['Написать в Telegram','https://t.me/daspasibog']][i];
+ ['Посмотреть работы','#portfolio'],['Перейти к портфолио','#portfolio'],['Рассчитать стоимость','#calc'],['Сравнить тарифы на сайты','#calc'],['Рассчитать бота','#calc'],['Обсудить приложение','https://t.me/GusevmadeWork'],['Бабушкина дача в RuStore ↗',get('game').querySelector('a').href],['Обсудить проверку','https://t.me/GusevmadeWork'],['Открыть бота «Ариадна»','https://t.me/ariadna_pomoshnica_bot'],['Слушать','#music'],['Узнать о книге','https://t.me/GusevmadeWork'],['Написать в Telegram','https://t.me/GusevmadeWork']][i];
  const link=document.createElement('a');link.textContent=caption;link.href=url;link.className='cta';d.append(link);
  if(i===3)link.onclick=e=>{e.preventDefault();openPrices('web')};
  if(i===4)link.onclick=()=>{get('kind').selectedIndex=i===3?0:4;get('kind').dispatchEvent(new Event('input',{bubbles:true}))};
  if(i===2){openPrices(true);return}const exit=document.createElement('button');exit.className='homeLink';exit.textContent='↑ К меню';d.append(exit);
  enrich(i,d);if([1,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};document.getElementById('tiles').append(b)});</script>
-<script src="extras.js?v=7"></script><script src="nav.js?v=7"></script><script src="intro.js?v=7"></script><script src="studio.js?v=7"></script><script src="release.js?v=7"></script></body>
+<script src="extras.js?v=8"></script><script src="nav.js?v=7"></script><script src="intro.js?v=7"></script><script src="studio.js?v=8"></script><script src="release.js?v=7"></script></body>
 </html>
 
