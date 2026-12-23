@@ -52,7 +52,25 @@ html.light .hero *,html.light .tile:before{animation:none!important}
 html.light .eye,html.light .breath{display:none}
 @media(prefers-reduced-motion:reduce){.eye,.breath{display:none}}
 </style>
-</head>
+<style>
+.scene{--x:0;--y:0}
+.scene{perspective:700px}.brand{rotate:1 1 0 calc((var(--x) - var(--y))*4deg)}.brand,.sky,.feathers{transition:translate .24s ease-out,rotate .24s}
+.brand{translate:calc(var(--x)*1.3cqw) calc(var(--y)*1cqw)}
+.sky{translate:calc(var(--x)*-4cqw) calc(var(--y)*-2cqw)}
+.coin{translate:calc(var(--x)*.9cqw) calc(var(--y)*.8cqw);transition:translate .18s}
+#gallery{touch-action:pan-y pinch-zoom}
+#gallery article{margin:8px 0}
+#gallery img{max-height:300px;object-fit:contain}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tools button,#motion,dialog button{background:#122337;border:1px solid #987640;border-radius:12px;padding:10px 14px;min-height:44px}
+button:disabled{opacity:.42}
+dialog{background:#091424;border:1px solid #987640;border-radius:14px;max-width:96vw}
+dialog::backdrop{background:#020914da}
+#full{display:block;max-width:85vw;max-height:75vh;margin:10px auto}
+#player{width:100%;aspect-ratio:16/9;border:none}
+[hidden]{display:none!important}
+details{margin-top:16px;cursor:pointer}
+</style></head>
 <body>
 <main>
 <header class="hero">
@@ -60,7 +78,7 @@ html.light .eye,html.light .breath{display:none}
 <div class="scene">
 <div class="sky"></div><div class="eye"></div><div class="feathers"></div><div class="breath"></div>
 <div class="brand"><div class="coin" aria-hidden="true"><i style="transform:translateZ(-0.35000000000000003cqw)"><span>G</span></i><i style="transform:translateZ(-0.28cqw)"><span>G</span></i><i style="transform:translateZ(-0.21000000000000002cqw)"><span>G</span></i><i style="transform:translateZ(-0.14cqw)"><span>G</span></i><i style="transform:translateZ(-0.07cqw)"><span>G</span></i><i style="transform:translateZ(0.0cqw)"><span>G</span></i><i style="transform:translateZ(0.07cqw)"><span>G</span></i><i style="transform:translateZ(0.14cqw)"><span>G</span></i><i style="transform:translateZ(0.21000000000000002cqw)"><span>G</span></i><i style="transform:translateZ(0.28cqw)"><span>G</span></i><i style="transform:translateZ(0.35000000000000003cqw)"><span>G</span></i></div><strong>GUSEVMADE</strong><small>ТОЧКА ВХОДА</small></div></div>
-<nav class="grid" id="tiles" aria-label="Разделы">
+<button id="motion" hidden></button><nav class="grid" id="tiles" aria-label="Разделы">
 </nav>
 </header>
 <section id="detail" aria-live="polite">
@@ -71,6 +89,8 @@ html.light .eye,html.light .breath{display:none}
 <a class="cta" href="https://gusevmade.ru">Официальный сайт</a>
 <section id="extras">
 <h2 id="portfolio">Портфолио</h2>
+<div id="gallery" tabindex="0" aria-label="Галерея проектов">
+<div class="tools"><button id="prev" aria-label="Назад">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Вперёд">→</button><button id="all">Все проекты</button></div>
 <article>
 <img loading="lazy" src="assets/shots/honey-live-1.webp" alt="Дом мёда" style="width:100%;max-height:240px;object-fit:contain;border-radius:10px">
 <h3>Дом мёда</h3>
@@ -98,7 +118,7 @@ html.light .eye,html.light .breath{display:none}
 </article>
 <article>
 <h3>Гусь ТВ · BMS Russian</h3>
-<p>Проекты в разработке</p>
+<p>Гусь ТВ — домашний экран для Android TV. BMS Russian — мониторинг аккумулятора по Bluetooth. Оба приложения в разработке.</p>
 </article>
 <article>
 <h3>Цифровой щит</h3>
@@ -109,6 +129,8 @@ html.light .eye,html.light .breath{display:none}
 <h3>Дом агентов · Gusevmade Life 3D</h3>
 <p>Концепции</p>
 </article>
+<div class="tools"><button id="zoom">Увеличить фото</button><a href="#tiles">К меню ↑</a></div></div>
+<dialog id="photo"><form method="dialog"><button>Закрыть</button></form><img id="full" alt=""></dialog>
 <h2>Стоимость разработки</h2>
 <article>Start — от 30 000 ₽<br>Business — от 45 000 ₽<br>Сайт под ключ — от 70 000 ₽<br>Интернет-магазин — от 60 000 ₽<br>Telegram-бот — от 10 000 ₽<br>Бот с записью и оплатой — от 15 000 ₽<br>Сопровождение — 2 000–10 000 ₽/мес.<p>Предоплата 50%. Окончательная смета согласуется до старта.</p>
 <a href="https://gusevmade.ru/#prices">Актуальные тарифы на сайте ↗</a>
@@ -131,9 +153,13 @@ html.light .eye,html.light .breath{display:none}
 <button class="cta" type="submit">Подготовить заявку</button>
 <p id="quoteResult" aria-live="polite">
 </p>
-<a id="send" hidden href="https://t.me/daspasibog">Открыть черновик в Telegram</a>
+<button type="button" class="cta" id="lead" hidden>Отправить смету и контакт Telegram в GUSEVMADE</button>
+<p id="status" role="status"></p><a id="send" hidden href="https://t.me/daspasibog">Открыть черновик в Telegram</a>
 </form>
 <h2 id="music">Моя музыка</h2>
+<article><h3>Shami&amp;Odi · Жди меня домой</h3>
+<iframe hidden id="player" title="Жди меня домой" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="tools"><button id="play">▶ Слушать</button><a href="https://www.youtube.com/watch?v=CCPUXyrc-x8" target="_blank" rel="noopener">На YouTube ↗</a></div></article>
 <div class="music-grid">
 <a class="music-card tile" href="https://www.youtube.com/@shamiandodi" target="_blank" rel="noopener noreferrer" style="--delay:0s">
 <span style="color:#ff4545;font-size:30px">▶</span>
@@ -181,15 +207,15 @@ function estimate(){
  const result=(sum?'От '+money(sum)+'\nПредоплата 50% ≈ '+money(sum/2):'По индивидуальной смете')+
  (get('support').checked?'\nОтдельно за сопровождение 2 000–10 000 ₽/мес.':'');
  get('total').textContent=result;
- get('send').hidden=true;get('quoteResult').textContent='';
+ get('lead').hidden=true;get('status').textContent='';get('send').hidden=true;get('quoteResult').textContent='';
  return ['Здравствуйте! Интересует '+type.value,...extras.map(x=>x.name),result,get('brief').value.trim()].filter(Boolean).join('\n');
 }
-get('quote').oninput=estimate;estimate();
+get('quote').oninput=()=>{prepared='';estimate()};estimate();
 get('quote').onsubmit=e=>{
  e.preventDefault();const msg=estimate();
  get('quoteResult').textContent=msg;
  get('send').href='https://t.me/daspasibog?text='+encodeURIComponent(msg);
- get('send').hidden=false;get('send').focus();
+ get('send').hidden=false;get('send').focus();prepareLead(msg);
 };
 get('snowToggle').onchange=e=>{document.querySelectorAll('.flake').forEach(x=>x.remove());if(e.target.checked)for(let i=0;i<(light?8:32);i++){const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.className='flake';s.style.width=s.style.height=(2+i%3)+'px';s.style.left=(i*37%95)+'%';s.style.animationDuration=(15-4*(i%3)+i%2)+'s';s.style.animationDelay=-(i%8)+'s';s.style.opacity=.22+.17*(i%3);document.body.append(s)}};</script>
 <footer>СДЕЛАНО ГУСЕВЫМ</footer>
@@ -213,8 +239,8 @@ b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("
  ['Посмотреть работы','#portfolio'],['Перейти к портфолио','#portfolio'],['Рассчитать стоимость','#calc'],['Выбрать сайт','#calc'],['Рассчитать бота','#calc'],['Обсудить приложение','https://t.me/daspasibog'],['Бабушкина дача в RuStore ↗',get('game').querySelector('a').href],['Обсудить проверку','https://t.me/daspasibog'],['Открыть бота «Ариадна»','https://t.me/ariadna_pomoshnica_bot'],['Слушать','#music'],['Узнать о книге','https://t.me/daspasibog'],['Написать в Telegram','https://t.me/daspasibog']][i];
  const link=document.createElement('a');link.textContent=caption;link.href=url;link.className='cta';d.append(link);
  if(i===3||i===4)link.onclick=()=>{get('kind').selectedIndex=i===3?0:4;estimate()};
- if([1,2,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
+ enrich(i,d);if([1,2,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(tg?.isVersionAtLeast?.('6.1'))tg.HapticFeedback?.selectionChanged()};document.getElementById('tiles').append(b)});</script>
-</body>
+<script src="extras.js"></script></body>
 </html>
 
