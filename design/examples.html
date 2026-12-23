@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:540px;height:675px;background:radial-gradient(ellipse at 68% 46%,#193750,#081827 68%);color:#fff7e2;font:15px "DejaVu Sans";overflow:hidden}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{margin:0 25px;height:59px;border-bottom:1px solid #d6ad6566}
+header b{font: bold 17px Georgia;letter-spacing:2px;color:#edc987}header span{font-size:13px}
+footer{height:45px;border:0;border-top:1px solid #d6ad6566;color:#c5cfda;font-size:12px}
+main{height:571px;display:grid;grid-template-columns:205px 274px;gap:12px;align-items:center;padding:0 24px}
+h1{font:42px Georgia,serif;margin:12px 0 2px;letter-spacing:-1.6px}
+aside>small{font-size:10px;letter-spacing:2px;color:#d9bd87}
+.price{font:bold 23px Georgia;color:#ffda8b}
+h2{font:24px/1.14 Georgia;margin:33px 0 15px}
+ul{list-style:none;padding:0 6px 0 0;margin:0}li{margin:13px 0;padding-left:14px;position:relative;font-size:14px;color:#d9e3ed;line-height:1.42}li:before{content:'·';color:#ffcb6e;position:absolute;left:0;font-size:25px;top:-9px}
+.phone{height:529px;border:5px solid #11171d;border-radius:33px;box-shadow:0 0 0 1px #99a2aa,0 16px 30px #0006;overflow:hidden;background:#f7f5eb;color:#172e30;position:relative;font-size:13px}
+.app{padding:10px 15px;background:white;color:#1b2733;font-size:14px;text-align:center}.app small{display:block;color:#697887;font-size:9px}
+.brand{font-size:12px;font-weight:bold;letter-spacing:3px;padding:12px 15px}
+.pad{padding:0 15px}
+h3{font:25px/1.08 Georgia;margin:14px 0 8px;letter-spacing:-.6px}
+p{margin:6px 0 10px;line-height:1.45;font-size:12px}
+.action{position:absolute;bottom:15px;left:15px;right:15px;background:#105a50;color:white;font-size:13px;padding:13px;text-align:center;border-radius:12px;font-weight:bold}
+.line{padding:10px 0;border-bottom:1px solid #18342b25;font-size:12px}
+.line b{font-weight:600}
+svg{display:block;width:100%;height:auto}.pill{padding:5px 9px;border-radius:12px;font-size:11px;background:#e4e6d9}.on{background:#145a50;color:white}
+.box{padding:12px;background:white;border-radius:12px;margin:12px 0}
+.dark{color:#fff1cf;background:#0b2832}.dark .action{color:#142c31;background:#f2c774}.dark h3{font-size:32px}.dark .line{border-color:#ffffff30}
+.over{position:absolute;top:118px;left:16px;right:16px;text-align:center;font:italic 35px Georgia;color:#fff4ce;text-shadow:0 1px 5px #284758}
+.chart{height:86px;display:flex;align-items:end;gap:8px;margin:7px 0}.chart em{flex:1;background:#86bdac;border-radius:4px 4px 0 0}.chart em:last-child{background:#e79250}
+</style>
+<header><b>GUSEVMADE</b><span>Разработка Telegram Mini Apps</span></header>
+<main><aside></aside><div class="phone"></div></main>
+<footer><span>gusevmade.ru</span><span>Демонстрационный макет · «Тропа»</span></footer>
+<script>
+const i=+location.hash.slice(1);
+const names=['Lite','Start','Business','Premium','Pro'];
+const prices=['14 900','29 900','49 900','59 900','99 900'];
+const info=[
+['Один экран','Коротко о компании','Контакты и ссылки','Переход в чат с менеджером'],
+['Визитка с разделами','Список услуг','Примеры работ','Отдельные разделы для команды и контактов'],
+['Каталог и расчёт','Карточки маршрутов','Выбор даты и числа гостей','Расчёт цены и черновик заявки'],
+['Фирменный дизайн','Всё из Business','Авторская графика для вашего бренда','Анимация при запуске приложения'],
+['Кабинет владельца','Всё из Premium','Серверный приём заявок','Аналитика обращений','Аренда сервера отдельно']
+][i];
+document.querySelector('aside').innerHTML='<small>ТАРИФ　 0'+(i+1)+' / 05</small><h1>'+names[i]+'</h1><div class="price">от '+prices[i]+' ₽</div><h2>'+info[0]+'</h2><ul>'+info.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function landscape(tall=false){
+ const h=tall?244:145;
+ let a='<svg viewBox="0 0 264 '+h+'"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+(tall?'#0c2933':'#9bc7c3')+'"/><stop offset="1" stop-color="#ffe2aa"/></linearGradient></defs><rect width="264" height="'+h+'" fill="url(#sky)"/><circle fill="#ffe5ab" cx="173" cy="'+(h-103)+'" r="27"/>';
+ if(tall)for(let k=1;k<80;k++)a+='<circle fill="#fff3cd" cx="'+k*53%264+'" cy="'+k*k*57%134+'" r="'+(.25+k%4*.13)+'"/>';
+ a+='<g transform="translate(0 '+(h-145)+')"><path fill="#759b96" d="M0 85L38 44 49 51 84 21 112 57 131 48 171 78 216 27 264 64V145H0"/><path fill="#fff3d4" d="M57 44L84 21 101 43 84 35 79 41 74 37ZM193 54L216 27 244 49 220 39 216 46 210 42Z"/><path fill="#366e6b" d="M0 59L51 80 114 60 167 95 264 49V145H0"/><path fill="#82b3a5" d="M0 95H264V145H0"/><path fill="#f3cb8b" d="M153 99H192L169 102 206 104 126 107 172 104 144 102 170 101Z"/>';
+ for(let k=0;k<110;k++){
+ const x=k*79%265,y=145-Math.pow(Math.abs(x-139)/146,1.3)*45,r=6+k*17%28;
+ a+='<path fill="#103f40" d="M'+x+' '+(y-r)+'l'+r*.32+' '+r+'v50h-'+r*.64+'v-50Z"/>';
+ }
+ return a+'<path fill="#0b2832" d="M0 104Q155 172 264 104V146H0"/></g></svg>'
+}
+const line=(a,b='↗')=>'<div class="row line"><span>'+a+'</span><b>'+b+'</b></div>';
+const screen=[
+ landscape()+'<div class="pad"><h3>Алтай с проводником</h3><p>Пешие прогулки и походы для небольших групп.</p>'+line('Посмотреть сайт')+line('Канал в Telegram')+line('Как нас найти')+'</div>',
+ '<div class="pad"><h3>Пора в горы</h3><p>Выберите, с чего начать</p>'+landscape()+line('Наши маршруты','06　›')+line('Фото из поездок','24　›')+line('Команда гидов','›')+line('Место встречи','›')+'</div>',
+ '<div class="pad"><h3>Каталог маршрутов</h3><div class="box"><b>Мультинские озёра</b><p>3 дня　·　18 000 ₽ за гостя</p><div class="row"><span class="pill on">12 июля</span><span class="pill">19 июля</span><span class="pill">26 июля</span></div>'+line('Гости','−　2　＋')+line('За двоих','36 000 ₽')+'</div><div class="box"><b>Чуйский тракт</b><p>1 день　·　6 500 ₽ за гостя</p></div><p>Проверьте расчёт перед отправкой сообщения гиду.</p></div>',
+ landscape(true)+'<div class="over">Алтай</div><div class="pad"><h3>Тропа к озёрам</h3><p>Три дня в Катунском хребте</p>'+line('2 гостя　·　12 июля','36 000 ₽')+'</div>',
+ '<div class="pad"><h3>Заявки за неделю</h3><div class="box"><div class="row"><b>Всего 28</b><span class="pill">7 дней</span></div><div class="chart">'+[2,3,5,3,4,5,6].map(x=>'<em style="height:'+13*x+'px"></em>').join('')+'</div><div class="row">Пн　Вт　Ср　Чт　Пт　Сб　Вс</div></div><b>Последние заявки</b>'+line('№ 028 · Озёра','2 гостя')+line('№ 027 · Чуйский тракт','4 гостя')+line('№ 026 · Озёра','1 гость')+'</div>'
+];
+const phone=document.querySelector('.phone');
+if(i===3)phone.classList.add('dark');
+phone.innerHTML='<div class="app"><div style="float:left">×</div><div style="float:right">···</div><b>Тропа</b><small>мини-приложение</small></div><div class="brand row">△ ТРОПА<span style="letter-spacing:0">'+(i===4?'Управление':i===0?'':'☰')+'</span></div>'+screen[i]+'<div class="action">'+['Написать гиду','Выбрать маршрут','Подготовить заявку','Обсудить поездку','Все заявки'][i]+' →</div>';
+</script>

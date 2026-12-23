@@ -118,11 +118,45 @@ function selectRate(name){
  get('kind').value=name;get('kind').dispatchEvent(new Event('input',{bubbles:true}));
  get('calc').scrollIntoView();
 }
+const sample=get('sample');
+let exampleIndex=0;
+function sampleURL(name){return 'assets/plans/'+name.slice(9).toLowerCase()+'.jpg'}
+function renderPlan(n){
+ exampleIndex=(n+plans.length)%plans.length;
+ const name=plans[exampleIndex];
+ get('sampleImage').src=sampleURL(name);
+ get('sampleImage').alt='Демонстрационный экран бюро путешествий «Тропа». '+benefits[exampleIndex];
+ get('whichPlan').textContent=(exampleIndex+1)+' / '+plans.length;
+ get('sampleTitle').textContent=name.slice(9)+' · от '+money(rates[name]);
+ get('usePlan').textContent='Рассчитать '+name.slice(9);
+}
+get('beforePlan').onclick=()=>renderPlan(exampleIndex-1);
+get('afterPlan').onclick=()=>renderPlan(exampleIndex+1);
+sample.onkeydown=e=>{
+ if(e.key==='ArrowRight')renderPlan(exampleIndex+1);
+ if(e.key==='ArrowLeft')renderPlan(exampleIndex-1);
+};
+let touch;
+get('sampleImage').ontouchstart=e=>touch=e.touches.length===1?e.touches[0]:null;
+get('sampleImage').ontouchend=e=>{
+ if(!touch)return;
+ const t=e.changedTouches[0],x=t.clientX-touch.clientX;
+ if(Math.abs(x)>55&&Math.abs(x)>Math.abs(t.clientY-touch.clientY))renderPlan(exampleIndex-Math.sign(x));
+ touch=null;
+};
+get('usePlan').onclick=()=>{sample.close();pricing.close();selectRate(plans[exampleIndex])};
+get('miniService').onclick=()=>openPrices(true);
 plans.forEach((name,i)=>{
  const b=document.createElement('button');
  b.innerHTML='<b>'+name.slice(9)+'<span>от '+money(rates[name])+'</span></b><small>'+benefits[i]+'</small>';
  b.onclick=()=>{pricing.close();selectRate(name)};
- get('plans').append(b);
+ const pair=document.createElement('div'),preview=document.createElement('button');
+ pair.className='pair';preview.className='preview';
+ preview.setAttribute('aria-label','Посмотреть пример '+name);
+ preview.innerHTML='<span class="sampleCrop"><img loading="lazy" alt="" src="'+sampleURL(name)+'"></span><span>Пример</span>';
+ preview.onclick=()=>{renderPlan(i);sample.showModal()};
+ const action=document.createElement('span');action.textContent='Рассчитать →';b.append(action);
+ pair.append(b,preview);get('plans').append(pair);
 });
 const wizard=get('wizard'),steps=get('steps');
 function step(title,choices){

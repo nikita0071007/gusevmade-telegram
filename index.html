@@ -89,7 +89,7 @@ body:has(#pricing[open]){overflow:hidden}
 #priceList strong{color:#f4cd83;white-space:nowrap;font-size:14px}
 #priceList button:is(:hover,:focus-visible){border-color:#ffdf91}
 @media(prefers-reduced-motion:no-preference){#pricing[open]{animation:arrive .24s ease-out}}
-</style><link rel="stylesheet" href="intro.css?v=5"><link rel="stylesheet" href="studio.css?v=5"></head>
+</style><link rel="stylesheet" href="intro.css?v=6"><link rel="stylesheet" href="studio.css?v=6"></head>
 <body>
 <main>
 <header class="hero">
@@ -115,6 +115,7 @@ body:has(#pricing[open]){overflow:hidden}
 <h2>Добро пожаловать</h2>
 <p>Выберите интересующее направление.</p>
 </section>
+<button id="miniService"><span>Разработка Telegram Mini Apps</span><strong>от 14 900 ₽</strong><small>5 тарифов с примерами　→</small></button>
 <a class="cta" href="https://t.me/daspasibog">Обсудить проект</a>
 <a class="cta" href="https://gusevmade.ru">Официальный сайт</a>
 <section id="extras">
@@ -162,13 +163,18 @@ body:has(#pricing[open]){overflow:hidden}
 </article>
 <div class="tools"><button id="device">На телефоне</button><button id="zoom">Увеличить фото</button><a href="#tiles">К меню ↑</a></div></div>
 <dialog id="photo"><form method="dialog"><button>Закрыть</button></form><img id="full" alt=""></dialog>
+<dialog id="sample" aria-labelledby="sampleTitle">
+<div class="cap"><h2 id="sampleTitle">Пример</h2><button class="x">×</button></div>
+<div class="sampleBody"><img id="sampleImage" alt="">
+<div class="tools"><button id="beforePlan" aria-label="Предыдущий тариф">←</button><span id="whichPlan" aria-live="polite"></span><button id="afterPlan" aria-label="Следующий тариф">→</button></div>
+<button class="cta" id="usePlan">Рассчитать</button></div></dialog>
 <dialog id="pricing" aria-labelledby="priceTitle">
 <div class="cap"><div><small>GUSEVMADE</small><h2 id="priceTitle">Услуги и цены</h2></div>
 <button aria-label="Закрыть" id="dismiss" autofocus>×</button></div>
 <div class="priceBody">
-<p>Выберите услугу, чтобы рассчитать стоимость проекта.</p>
+<p>Выберите тариф для расчёта или откройте пример, чтобы сравнить экраны.</p>
 <div class="tabs"><button id="miniTab">Mini Apps</button><button id="otherTab">Все услуги</button></div>
-<div id="plans"></div><div id="priceList" hidden></div>
+<div id="plans"><h3>Разработка Telegram Mini Apps</h3></div><div id="priceList" hidden></div>
 <p>Сопровождение · 2 000–10 000 ₽ в месяц</p>
 <p>Предоплата 50%. Итоговую смету согласуем до начала работы.</p>
 <a href="https://gusevmade.ru/#prices" target="_blank" rel="noopener">Тарифы на сайте ↗</a></div>
@@ -297,6 +303,6 @@ b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("
  if(i===2){openPrices(true);return}const exit=document.createElement('button');exit.className='homeLink';exit.textContent='↑ К меню';d.append(exit);
  enrich(i,d);if([1,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(tg?.isVersionAtLeast?.('6.1'))tg.HapticFeedback?.selectionChanged()};document.getElementById('tiles').append(b)});</script>
-<script src="extras.js?v=5"></script><script src="nav.js?v=5"></script><script src="intro.js?v=5"></script><script src="studio.js?v=5"></script></body>
+<script src="extras.js?v=6"></script><script src="nav.js?v=6"></script><script src="intro.js?v=6"></script><script src="studio.js?v=6"></script></body>
 </html>
 
