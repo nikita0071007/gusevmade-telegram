@@ -88,7 +88,7 @@ body:has(#pricing[open]){overflow:hidden}
 #priceList strong{color:#f4cd83;white-space:nowrap;font-size:14px}
 #priceList button:is(:hover,:focus-visible){border-color:#ffdf91}
 @media(prefers-reduced-motion:no-preference){#pricing[open]{animation:arrive .24s ease-out}}
-</style><link rel="stylesheet" href="intro.css?v=7"><link rel="stylesheet" href="studio.css?v=7"></head>
+</style><link rel="stylesheet" href="intro.css?v=7"><link rel="stylesheet" href="studio.css?v=7"><link rel="stylesheet" href="metal8.css"></head>
 <body>
 <main>
 <header class="hero">
@@ -330,6 +330,6 @@ b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("
  if(i===2){openPrices(true);return}const exit=document.createElement('button');exit.className='homeLink';exit.textContent='↑ К меню';d.append(exit);
  enrich(i,d);if([1,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};document.getElementById('tiles').append(b)});</script>
-<script src="extras.js?v=8"></script><script src="nav.js?v=7"></script><script src="intro.js?v=7"></script><script src="studio.js?v=8"></script><script src="release.js?v=7"></script></body>
+<script src="extras.js?v=8"></script><script src="nav.js?v=7"></script><script src="intro.js?v=7"></script><script src="studio.js?v=8"></script><script src="release.js?v=7"></script><script src="metal8.js"></script></body>
 </html>
 

@@ -96,7 +96,7 @@ menu.addEventListener('click',e=>{
  if(get('sounds').checked&&window.AudioContext){
   audio??=new AudioContext();audio.resume();
   const o=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
-  o.frequency.value=880;gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+  o.frequency.setValueAtTime(1900,now);o.frequency.exponentialRampToValueAtTime(460,now+.035);gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.105);
   o.connect(gain).connect(audio.destination);o.start();o.stop(now+.23);
  }
 });
@@ -225,7 +225,7 @@ get('past').onclick=()=>{
  }
  if(list.length){
   const clear=document.createElement('button');clear.textContent='Очистить историю';
-  clear.onclick=()=>{persist(historyKey,[]);get('historyBox').close()};wrap.append(clear);
+  clear.onclick=()=>{persist(historyKey,[]);persist("draft8",null);get('historyBox').close()};wrap.append(clear);
  }
  get('historyBox').showModal();
 };

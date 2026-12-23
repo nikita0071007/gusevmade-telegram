@@ -1,0 +1,43 @@
+#tiles{gap:10px;padding:8px 2% 14px;--alloy:linear-gradient(120deg,#ad691e,#ffdf88 25%,#efb956 47%,#ffe8a3 80%,#ca842b)}
+#tiles button,#tiles button[aria-pressed=true]{position:relative;isolation:isolate;overflow:hidden;padding:7px 3px 9px;min-height:96px;gap:4px;background:var(--alloy);color:#241508;font-weight:750;border:1px solid #ffdf86;border-radius:13px;text-shadow:0 1px #ffecad;box-shadow:inset 0 2px 1px #fff3be,inset 0 -3px 3px #88450f,0 3px #784414,0 6px 6px #000b}
+#tiles button:active,#tiles button[aria-pressed=true]{box-shadow:inset 0 3px 9px #703300,0 1px #ffe4a3;translate:0 2px}
+#tiles button:focus-visible{outline:3px solid white;outline-offset:2px}
+#tiles button:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 37%,#fff9 50%,transparent 63%);transform:translateX(-115%);pointer-events:none;z-index:2}
+#tiles .marked:after{content:'★';position:absolute;right:5px;top:3px;color:#422209;font-size:15px}
+.ingot{display:none;width:clamp(54px,10cqw,76px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 20%,#344459,#06101c 68%);box-shadow:0 -1px 2px #532200,0 1px 2px #fffbd4}
+.ingot:before{display:block;content:'';height:100%;background:url(set0.webp) var(--xy)/400% 300%;mix-blend-mode:screen}
+#tiles.loaded svg{display:none}#tiles.loaded .ingot{display:block}
+#tiles[data-look="1"]{--alloy:linear-gradient(156deg,#fff1ad,#bd7b2c 46%,#ffda79 48%,#ebb657)}
+#tiles[data-look="1"] button{border-radius:4px 18px}
+#tiles[data-look="2"]{--alloy:linear-gradient(#fff0ba,#ebc57c)}
+#tiles[data-look="2"] button{border-radius:26px}
+#tiles[data-look="3"]{--alloy:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 3px),linear-gradient(100deg,#d99135,#ffdf88,#d2923d)}
+#tiles[data-look="3"] button{border-radius:5px}
+#tiles[data-look="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tiles[data-look="4"] button{grid-template-columns:auto 1fr;align-items:center;text-align:left;min-height:68px;padding:7px 9px;border-radius:36px}
+#tiles[data-look="4"] .ingot{width:44px}
+#arrange>div{display:flex;align-items:center;gap:4px;margin:6px 0}
+#arrange strong{flex:1;font-size:13px}
+#arrange button{padding:4px;width:38px;min-height:40px}
+#arrange button[aria-pressed=true]{background:#ffd477;color:#261906}
+#arrange button:disabled{opacity:.35}
+#prefs details{margin-bottom:18px}
+#prefs summary{cursor:pointer;color:#ffda8b;padding:10px 0}
+dialog{border:1px solid #bf914c;box-shadow:0 16px 70px #000b}
+dialog::backdrop{background:#010610b8}
+.scene .mist8{position:absolute;inset:48% 15% 2%;background:radial-gradient(ellipse at 42% 60%,#ffeac833,transparent 48%),radial-gradient(ellipse at 75% 53%,#bfdcff33,transparent 34%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+html:not(.light) #tiles button:before{animation:glint8 10s calc(var(--delay)*4) infinite}
+html:not(.light) #tiles button:hover:before{animation:glint8 1.6s}
+html:not(.light) .mist8{animation:haze8 16s ease-in-out infinite alternate}
+html:not(.light) .coin i:last-child span:after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 38%,#fff9,transparent 62%) 100% 0/400% 100%;animation:coin8 5s infinite}
+html:not(.light) dialog[open],html:not(.light) #detail.reveal8{animation:rise8 .24s ease-out}
+html:not(.light) .flake[style*="width: 4px"]{filter:blur(.9px)}
+.head8{position:absolute;inset:0;background:url(winter.webp) center/100% 100%;mask-image:radial-gradient(ellipse 20% 39% at 11% 32%,#000 62%,transparent);transform-origin:10% 47%;animation:nod8 9s infinite ease-in-out;pointer-events:none}
+}
+@keyframes nod8{0%,30%,68%,100%{transform:none}48%,55%{transform:rotate(1.7deg) scaleX(.98)}}
+@keyframes rise8{from{opacity:.3;transform:translateY(8px)}}
+@keyframes coin8{45%,100%{background-position:0 0}}
+@keyframes glint8{14%,100%{transform:translateX(115%)}}
+@keyframes haze8{from{transform:translateX(-21%)}to{transform:translateX(16%)}}
+.light .head8{display:none}@media(prefers-reduced-motion:reduce){.head8{display:none}}
