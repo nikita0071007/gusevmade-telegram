@@ -89,7 +89,7 @@ body:has(#pricing[open]){overflow:hidden}
 #priceList strong{color:#f4cd83;white-space:nowrap;font-size:14px}
 #priceList button:is(:hover,:focus-visible){border-color:#ffdf91}
 @media(prefers-reduced-motion:no-preference){#pricing[open]{animation:arrive .24s ease-out}}
-</style><link rel="stylesheet" href="intro.css?v=3"></head>
+</style><link rel="stylesheet" href="intro.css?v=5"><link rel="stylesheet" href="studio.css?v=5"></head>
 <body>
 <main>
 <header class="hero">
@@ -97,10 +97,20 @@ body:has(#pricing[open]){overflow:hidden}
 <div class="scene">
 <div class="sky"></div><div class="eye"></div><div class="feathers"></div><div class="breath"></div>
 <div class="brand"><div class="coin" aria-hidden="true"><i style="transform:translateZ(-0.35000000000000003cqw)"><span>G</span></i><i style="transform:translateZ(-0.28cqw)"><span>G</span></i><i style="transform:translateZ(-0.21000000000000002cqw)"><span>G</span></i><i style="transform:translateZ(-0.14cqw)"><span>G</span></i><i style="transform:translateZ(-0.07cqw)"><span>G</span></i><i style="transform:translateZ(0.0cqw)"><span>G</span></i><i style="transform:translateZ(0.07cqw)"><span>G</span></i><i style="transform:translateZ(0.14cqw)"><span>G</span></i><i style="transform:translateZ(0.21000000000000002cqw)"><span>G</span></i><i style="transform:translateZ(0.28cqw)"><span>G</span></i><i style="transform:translateZ(0.35000000000000003cqw)"><span>G</span></i></div><strong>GUSEVMADE</strong><small>ТОЧКА ВХОДА</small></div></div>
-<button id="motion" hidden></button><nav class="grid" id="tiles" aria-label="Разделы">
+<button id="motion" hidden></button><div id="fest" hidden><div id="clock"></div></div>
+<div class="bar"><span id="hello">Добро пожаловать</span><button id="settings">⚙ Настройки</button></div>
+<nav class="grid" id="tiles" aria-label="Разделы">
 </nav>
 </header>
 <div id="quick"><button id="pricesOpen">Услуги и цены</button><button id="replay" hidden>↻ Заставка</button></div>
+<dialog id="prefs"><div class="cap"><h2>Настройки</h2><button class="x">×</button></div><div class="pad">
+<label>Язык меню · Language<select id="lang"><option value="ru">Русский</option><option value="en">English</option><option value="kk">Қазақша</option></select></label>
+<label>Новогодняя тема<select id="season"><option value="auto">Авто · 1 декабря – 14 января</option><option value="yes">Включена</option><option value="no">Выключена</option></select></label>
+<label>Графика<select id="quality"><option value="auto">Авто</option><option value="eco">Экономичная</option><option value="normal">Стандартная</option><option value="max">Максимальная</option></select></label>
+<label><input id="snowToggle" type="checkbox"> Снег</label>
+<label><input id="sounds" type="checkbox"> Звук нажатий</label>
+<label><input id="vibrate" type="checkbox"> Виброотклик</label>
+<button id="fire">Показать салют</button><button class="cta x">Готово</button></div></dialog>
 <section id="detail" aria-live="polite">
 <h2>Добро пожаловать</h2>
 <p>Выберите интересующее направление.</p>
@@ -109,6 +119,7 @@ body:has(#pricing[open]){overflow:hidden}
 <a class="cta" href="https://gusevmade.ru">Официальный сайт</a>
 <section id="extras">
 <h2 id="portfolio">Портфолио</h2>
+<div class="tools shelf"><button id="saveCard">☆ В избранное</button><button id="saved">Избранное</button></div>
 <div id="gallery" tabindex="0" aria-label="Галерея проектов">
 <div class="tools"><button id="prev" aria-label="Назад">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Вперёд">→</button><button id="all">Все проекты</button></div>
 <article>
@@ -149,19 +160,24 @@ body:has(#pricing[open]){overflow:hidden}
 <h3>Дом агентов · Gusevmade Life 3D</h3>
 <p>Концепции</p>
 </article>
-<div class="tools"><button id="zoom">Увеличить фото</button><a href="#tiles">К меню ↑</a></div></div>
+<div class="tools"><button id="device">На телефоне</button><button id="zoom">Увеличить фото</button><a href="#tiles">К меню ↑</a></div></div>
 <dialog id="photo"><form method="dialog"><button>Закрыть</button></form><img id="full" alt=""></dialog>
 <dialog id="pricing" aria-labelledby="priceTitle">
 <div class="cap"><div><small>GUSEVMADE</small><h2 id="priceTitle">Услуги и цены</h2></div>
 <button aria-label="Закрыть" id="dismiss" autofocus>×</button></div>
 <div class="priceBody">
 <p>Выберите услугу, чтобы рассчитать стоимость проекта.</p>
-<div id="priceList"></div>
+<div class="tabs"><button id="miniTab">Mini Apps</button><button id="otherTab">Все услуги</button></div>
+<div id="plans"></div><div id="priceList" hidden></div>
 <p>Сопровождение · 2 000–10 000 ₽ в месяц</p>
 <p>Предоплата 50%. Итоговую смету согласуем до начала работы.</p>
 <a href="https://gusevmade.ru/#prices" target="_blank" rel="noopener">Тарифы на сайте ↗</a></div>
 </dialog>
 <h2 id="calc">Калькулятор проекта</h2>
+<div class="tools shelf"><button id="guide">Подобрать тариф</button><button id="past">Мои расчёты</button></div>
+<dialog id="wizard"><div class="cap"><h2>Подбор Mini App</h2><button class="x">×</button></div><div id="steps" class="pad"></div></dialog>
+<dialog id="historyBox"><div class="cap"><h2>Мои расчёты</h2><button class="x">×</button></div><div class="pad" id="entries"></div></dialog>
+<dialog id="reader"><div class="cap"><h2>Чтение</h2><button class="x">×</button></div><div class="pad"><div class="tools"><button id="smaller">А−</button><button id="larger">А+</button><button id="bookmark">Закладка</button></div><select id="chapters"></select><div id="page"></div></div></dialog>
 <form id="quote">
 <label>Тип проекта<select id="kind">
 </select>
@@ -177,7 +193,7 @@ body:has(#pricing[open]){overflow:hidden}
 </textarea>
 </label>
 <button class="cta" type="submit">Подготовить заявку</button>
-<p id="quoteResult" aria-live="polite">
+<div class="tools"><button type="button" id="pdf">Смета PDF</button><button id="storeQuote" type="button">Сохранить</button></div><p id="notice" role="status"></p><p id="quoteResult" aria-live="polite">
 </p>
 <button type="button" class="cta" id="lead" hidden>Отправить смету и контакт Telegram в GUSEVMADE</button>
 <p id="status" role="status"></p><a id="send" hidden href="https://t.me/daspasibog">Открыть черновик в Telegram</a>
@@ -210,14 +226,11 @@ body:has(#pricing[open]){overflow:hidden}
 </a>
 </div>
 <style>.music-grid{display:grid;gap:12px}.music-card{display:flex;align-items:center;gap:18px;text-decoration:none;padding:18px;min-height:80px}.music-card small{display:block;margin-top:5px;color:#cbb98e}</style>
-<button class="homeLink">↑ К меню</button><h2>Оформление</h2>
-<label>
-<input type="checkbox" id="snowToggle"> Новогодний снег</label>
-</section>
+<button class="homeLink">↑ К меню</button></section>
 <style>#extras{margin-top:20px}article,#quote{border:1px solid #806335;border-radius:14px;padding:14px;margin:12px 0;background:#101d2c}#quote label{display:block;margin:10px 0}select,textarea{display:block;width:100%;margin-top:6px;padding:10px;background:#07111f;color:#edce8b;border:1px solid #806335;border-radius:8px;font:inherit}audio{width:100%;margin-top:12px}.flake{position:fixed;top:-20px;pointer-events:none;color:white;z-index:10;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh)}}@media(prefers-reduced-motion:reduce){.flake{display:none}}</style>
 <script>
 const get=id=>document.getElementById(id);
-const rates={'Лендинг Start':30000,'Лендинг Business':45000,'Сайт под ключ':70000,'Интернет-магазин':60000,'Telegram-бот':10000,'Бот с записью и оплатой':15000,'HTML5-игра':15000,'Приложение':0,'Автоматизация':0};
+const rates={'Лендинг Start':30000,'Лендинг Business':45000,'Сайт под ключ':70000,'Интернет-магазин':60000,'Telegram-бот':10000,'Бот с записью и оплатой':15000,'HTML5-игра':15000,'Приложение':0,'Автоматизация':0,'Mini App Lite':14900,'Mini App Start':29900,'Mini App Business':49900,'Mini App Premium':59900,'Mini App Pro':99900};
 for(const name of Object.keys(rates)) get('kind').add(new Option(name,name));
 const money=n=>n.toLocaleString('ru-RU')+' ₽';
 for(const [name,price] of Object.entries({'Подготовка текстов':5000,'Наполнение контентом':10000,'Интеграция с CRM':7000,'Дополнительная анимация':8000})){
@@ -226,7 +239,7 @@ for(const [name,price] of Object.entries({'Подготовка текстов':
  label.append(box,' '+name+' · от '+money(price));get('options').append(label);
 }
 const pricing=get('pricing');
-get('pricesOpen').onclick=()=>pricing.showModal();
+get('pricesOpen').onclick=()=>openPrices(true);
 get('dismiss').onclick=()=>pricing.close();
 pricing.onclick=e=>{if(e.target===pricing)pricing.close()};
 pricing.onclose=()=>{pricing.scrollTop=0};
@@ -249,7 +262,7 @@ function estimate(){
  const result=(sum?'От '+money(sum)+'\nПредоплата 50% ≈ '+money(sum/2):'По индивидуальной смете')+
  (get('support').checked?'\nОтдельно за сопровождение 2 000–10 000 ₽/мес.':'');
  get('total').textContent=result;
- get('lead').hidden=true;get('status').textContent='';get('send').hidden=true;get('quoteResult').textContent='';
+ get('notice').textContent='';get('lead').hidden=true;get('status').textContent='';get('send').hidden=true;get('quoteResult').textContent='';
  return ['Здравствуйте! Интересует '+type.value,...extras.map(x=>x.name),result,get('brief').value.trim()].filter(Boolean).join('\n');
 }
 get('quote').oninput=()=>{prepared='';estimate()};estimate();
@@ -259,7 +272,7 @@ get('quote').onsubmit=e=>{
  get('send').href='https://t.me/daspasibog?text='+encodeURIComponent(msg);
  get('send').hidden=false;get('send').focus();prepareLead(msg);
 };
-get('snowToggle').onchange=e=>{document.querySelectorAll('.flake').forEach(x=>x.remove());if(e.target.checked)for(let i=0;i<(light?8:32);i++){const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.className='flake';s.style.width=s.style.height=(2+i%3)+'px';s.style.left=(i*37%95)+'%';s.style.animationDuration=(15-4*(i%3)+i%2)+'s';s.style.animationDelay=-(i%8)+'s';s.style.opacity=.22+.17*(i%3);document.body.append(s)}};</script>
+get('snowToggle').onchange=e=>{document.querySelectorAll('.flake').forEach(x=>x.remove());if(e.target.checked)for(let i=0;i<(light?8:document.documentElement.dataset.quality==="max"?48:24);i++){const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.className='flake';s.style.width=s.style.height=(2+i%3)+'px';s.style.left=(i*37%95)+'%';s.style.animationDuration=(15-4*(i%3)+i%2)+'s';s.style.animationDelay=-(i%8)+'s';s.style.opacity=.22+.17*(i%3);document.body.append(s)}};</script>
 <footer>СДЕЛАНО ГУСЕВЫМ</footer>
 <button id="up" aria-label="Вернуться в главное меню" hidden>↑</button></main>
 <script>
@@ -267,23 +280,23 @@ let tg;
 document.addEventListener('DOMContentLoaded',()=>{
  tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
 });
-const light=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData;
+let light=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=2||navigator.connection?.saveData;
 document.documentElement.classList.toggle('light',!!light);
 const snow=get('snowToggle');
 snow.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches && [11,0].includes(new Date().getMonth());
 snow.dispatchEvent(new Event('change'));
 const icons=['M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0Z', 'M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 12v4', 'M3 5h10m4 0h4M3 12h4m4 0h10M3 19h10m4 0h4M13 3h4v4h-4zM7 10h4v4H7zM13 17h4v4h-4z', 'M2 4h20v14H2zM8 21h8M12 18v3M8 8l-3 3 3 3m8-6 3 3-3 3M13 8l-2 6', 'M2 11 22 3l-4 18-7-6-4 3v-5l11-7-9 9', 'M6 2h12v20H6zM10 5h4M11 19h2', 'M7 6h10q4 0 5 12-1 4-6-2H8q-5 6-6 2Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.5m2-2h.5', 'M12 2 3 6v5q1 7 9 11 8-4 9-11V6ZM8 12l3 3 5-6', 'M6 6h12v12H6zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M9 14l2-5 2 5m2-5v5', 'M9 17V6l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M9 9l12-3', 'M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15', 'M2 5h20v14H2zM2 5l10 8L22 5M2 19l7-8m6 0 7 8'];
-const items=[['♙','Обо мне','Разработка, технологии и творчество.'],['◇','Мои работы','GUSEVMADE, Гусь ТВ, BMS Russian.'],['⚙','Услуги и цены','Сайты, приложения, боты и автоматизация.'],['◎','Сайты','Веб-разработка. Подробнее на gusevmade.ru.'],['⌘','Telegram-боты','Боты и мини-приложения.'],['▣','Приложения','Гусь ТВ — Android TV. BMS Russian — мониторинг аккумуляторов.'],['♜','Игры','Бабушкина дача — опубликована в RuStore. Другие игры — по мере готовности.'],['⛨','Безопасность','Информационная безопасность и разрешённое тестирование.'],['✧','ИИ-лаборатория','Нейросети, ИИ-агенты и автоматизация.'],['♫','Моя музыка','YouTube, Яндекс Музыка и VK Музыка.'],['▤','Моя книга','Авторский литературный проект.'],['✉','Контакты','Для обсуждения проекта воспользуйтесь кнопкой ниже.']];items.forEach((item,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--delay',i*.055+'s');const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+const items=[['♙','Обо мне','Я создаю сайты, Telegram-ботов и приложения. В портфолио можно посмотреть проекты, а в калькуляторе — собрать смету.'],['◇','Мои работы','GUSEVMADE, Гусь ТВ, BMS Russian.'],['⚙','Услуги и цены','Сайты, приложения, боты и автоматизация.'],['◎','Сайты','Лендинги, многостраничные сайты и магазины. Посмотрите примеры и выберите подходящий формат.'],['⌘','Telegram-боты','Боты для заявок и записи, интерактивные каталоги и Mini Apps с индивидуальным оформлением.'],['▣','Приложения','Гусь ТВ — Android TV. BMS Russian — мониторинг аккумуляторов.'],['♜','Игры','Бабушкина дача — опубликована в RuStore. Другие игры — по мере готовности.'],['⛨','Безопасность','Информационная безопасность и разрешённое тестирование.'],['✧','ИИ-лаборатория','Нейросети, ИИ-агенты и автоматизация.'],['♫','Моя музыка','YouTube, Яндекс Музыка и VK Музыка.'],['▤','Моя книга','Авторский литературный проект.'],['✉','Контакты','Для обсуждения проекта воспользуйтесь кнопкой ниже.']];items.forEach((item,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--delay',i*.055+'s');const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
 s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
 const path=document.createElementNS(s.namespaceURI,'path');path.setAttribute('d',icons[i]);s.append(path);
-b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("tiles").children)t.setAttribute("aria-pressed",String(t===b));const d=document.getElementById('detail'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=item[1];p.textContent=item[2];d.replaceChildren(h,p);
+b.append(s,document.createTextNode(item[1]));b.onclick=()=>{for(const t of get("tiles").children)t.setAttribute("aria-pressed",String(t===b));const d=document.getElementById('detail'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=item[1];p.textContent=item[2];d.replaceChildren(s.cloneNode(true),h,p);
  const [caption,url]=[
  ['Посмотреть работы','#portfolio'],['Перейти к портфолио','#portfolio'],['Рассчитать стоимость','#calc'],['Выбрать сайт','#calc'],['Рассчитать бота','#calc'],['Обсудить приложение','https://t.me/daspasibog'],['Бабушкина дача в RuStore ↗',get('game').querySelector('a').href],['Обсудить проверку','https://t.me/daspasibog'],['Открыть бота «Ариадна»','https://t.me/ariadna_pomoshnica_bot'],['Слушать','#music'],['Узнать о книге','https://t.me/daspasibog'],['Написать в Telegram','https://t.me/daspasibog']][i];
  const link=document.createElement('a');link.textContent=caption;link.href=url;link.className='cta';d.append(link);
- if(i===3||i===4)link.onclick=()=>{get('kind').selectedIndex=i===3?0:4;estimate()};
- if(i===2){get('pricing').showModal();return}const exit=document.createElement('button');exit.className='homeLink';exit.textContent='↑ К меню';d.append(exit);
+ if(i===3||i===4)link.onclick=()=>{get('kind').selectedIndex=i===3?0:4;get('kind').dispatchEvent(new Event('input',{bubbles:true}))};
+ if(i===2){openPrices(true);return}const exit=document.createElement('button');exit.className='homeLink';exit.textContent='↑ К меню';d.append(exit);
  enrich(i,d);if([1,9].includes(i)){get(url.slice(1)).scrollIntoView();return}
 d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(tg?.isVersionAtLeast?.('6.1'))tg.HapticFeedback?.selectionChanged()};document.getElementById('tiles').append(b)});</script>
-<script src="extras.js?v=3"></script><script src="nav.js?v=3"></script><script src="intro.js?v=3"></script></body>
+<script src="extras.js?v=5"></script><script src="nav.js?v=5"></script><script src="intro.js?v=5"></script><script src="studio.js?v=5"></script></body>
 </html>
 

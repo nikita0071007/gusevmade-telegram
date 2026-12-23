@@ -2,6 +2,7 @@ const scene=document.querySelector('.scene');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function tilt(x=0,y=0){
  if(light||reduce.matches)x=y=0;
+ scene.style.backgroundPosition='center '+(50+Math.max(-1,Math.min(1,y))*4)+'%';
  scene.style.setProperty('--x',Math.max(-1,Math.min(x,1)));
  scene.style.setProperty('--y',Math.max(-1,Math.min(y,1)));
 }
@@ -39,6 +40,7 @@ function show(n){
  for(const card of cards)card.hidden=card!==slides[pos];
  get('count').textContent=(pos+1)+' / '+slides.length;
  get('prev').disabled=get('next').disabled=slides.length<2;
+ if(window.cardChanged)window.cardChanged(slides[pos]);
  const img=slides[pos].querySelector('img');
  get('zoom').hidden=!img;
  if(img)img.loading='eager';
